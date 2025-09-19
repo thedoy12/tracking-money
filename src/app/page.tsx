@@ -1,103 +1,152 @@
-import Image from "next/image";
+"use client";
+import Link from "next/link";
+import { motion } from "framer-motion";
 
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <div>
+      {/* Hero Section */}
+      <section
+        className="relative min-h-[80vh] flex items-center bg-cover bg-center"
+        style={{ backgroundImage: "url('/images/sampul.png')" }}
+      >
+        {/* Overlay biar teks tetap terbaca */}
+        <div className="absolute inset-0 bg-black/40"></div>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+        <main className="relative flex flex-col md:flex-row items-center justify-between max-w-6xl mx-auto pt-2 py-5 px-8 z-10">
+          {/* Kiri */}
+          <div className="flex-1 text-center md:text-left space-y-6 text-white">
+            <h1 className="text-4xl md:text-5xl font-extrabold leading-tight">
+              Selamat Datang di{" "}
+                <span className="bg-gradient-to-r from-blue-500 to-purple-500 bg-clip-text text-transparent">
+                Tracking Money
+                </span>
+
+            </h1>
+            <p className="text-lg text-gray-200">
+              Catat pemasukan dan pengeluaranmu dengan mudah, cepat, dan lebih seru 🚀
+            </p>
+            <div className="flex gap-4 justify-center md:justify-start">
+              <Link
+                href="/login"
+                className="px-6 py-3 bg-blue-600 text-white rounded-xl shadow hover:bg-blue-700 transition"
+              >
+                🔑 Login
+              </Link>
+              <Link
+                href="/register"
+                className="px-6 py-3 bg-green-600 text-white rounded-xl shadow hover:bg-green-700 transition"
+              >
+                📝 Register
+              </Link>
+            </div>
+          </div>
+
+          {/* Kanan (Animasi Grafik tetap jalan) */}
+          <div className="flex-1 flex justify-center mt-10 md:mt-0">
+            <div className="flex items-end gap-7 ml-10 w-full max-w-lg h-72 relative">
+              {[80, 140, 200, 100, 250].map((height, i) => (
+                <motion.div
+                  key={i}
+                  className="relative w-12 bg-gradient-to-t from-blue-500 to-indigo-500 rounded-t-xl flex justify-center"
+                  initial={{ height: 30 }}
+                  animate={{ height }}
+                  transition={{
+                    duration: 1.2,
+                    repeat: Infinity,
+                    repeatType: "reverse",
+                    delay: i * 0.3,
+                  }}
+                >
+                  {/* Tambah emoji */}
+                  {i === 0 && (
+                    <motion.span
+                      className="absolute bottom-full text-5xl"
+                      animate={{ y: [-10, -40, -10] }}
+                      transition={{
+                        duration: 2,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                      }}
+                    >
+                      💡
+                    </motion.span>
+                  )}
+                  {i === 2 && (
+                    <motion.span
+                      className="absolute bottom-full text-5xl"
+                      animate={{ y: [-10, -50, -10] }}
+                      transition={{
+                        duration: 2.5,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                      }}
+                    >
+                      💰
+                    </motion.span>
+                  )}
+                  {i === 4 && (
+                    <motion.span
+                      className="absolute bottom-full text-5xl"
+                      animate={{ y: [-10, -60, -10] }}
+                      transition={{
+                        duration: 2,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                      }}
+                    >
+                      🚀
+                    </motion.span>
+                  )}
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </main>
+      </section>
+
+      {/* Section Kelebihan (tidak diubah) */}
+      <section className="py-20 bg-white">
+        <div className="max-w-6xl mx-auto px-8 text-center">
+          <h2 className="text-3xl font-bold text-gray-800 mb-12">
+            Kenapa pilih                 
+                <span className="bg-gradient-to-r ml-1 from-blue-500 to-purple-500 bg-clip-text text-transparent">
+                    Tracking Money
+                </span>
+
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div className="p-6 bg-gray-50 rounded-2xl shadow hover:shadow-lg transition">
+              <div className="text-4xl mb-4">⚡</div>
+              <h3 className="font-semibold text-xl mb-2">Cepat & Mudah</h3>
+              <p className="text-gray-600 text-sm">
+                Input pemasukan dan pengeluaran hanya dengan beberapa klik.
+              </p>
+            </div>
+            <div className="p-6 bg-gray-50 rounded-2xl shadow hover:shadow-lg transition">
+              <div className="text-4xl mb-4">📊</div>
+              <h3 className="font-semibold text-xl mb-2">Visual Interaktif</h3>
+              <p className="text-gray-600 text-sm">
+                Grafik animasi yang bikin laporan lebih seru dan mudah dipahami.
+              </p>
+            </div>
+            <div className="p-6 bg-gray-50 rounded-2xl shadow hover:shadow-lg transition">
+              <div className="text-4xl mb-4">🔒</div>
+              <h3 className="font-semibold text-xl mb-2">Aman</h3>
+              <p className="text-gray-600 text-sm">
+                Data keuanganmu tersimpan dengan enkripsi modern.
+              </p>
+            </div>
+            <div className="p-6 bg-gray-50 rounded-2xl shadow hover:shadow-lg transition">
+              <div className="text-4xl mb-4">🌍</div>
+              <h3 className="font-semibold text-xl mb-2">Akses Dimana Saja</h3>
+              <p className="text-gray-600 text-sm">
+                Bisa digunakan di laptop, tablet, maupun smartphone.
+              </p>
+            </div>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+      </section>
     </div>
   );
 }
